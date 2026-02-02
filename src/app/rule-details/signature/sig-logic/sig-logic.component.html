@@ -1,0 +1,75 @@
+<!-- SECTION HEADER -->
+<div class="mt-5 d-flex align-items-center mx-5">
+  <span class="text-uppercase text-muted fw-bold small pe-3">
+    Signatures
+  </span>
+  <hr class="flex-grow-1">
+</div>
+
+<!-- FIRST SIGNATURE INLINE -->
+<div *ngIf="signatures.length === 0 && !showModal" class="mx-3 my-4">
+  <app-sig-form
+    [parallelSignature]="parallelSignature"
+    (parallelSignatureChange)="parallelSignature = $event"
+    [existingSignatureNumbers]="signatureNumbers"
+    (addToList)="addSignature($event)">
+  </app-sig-form>
+</div>
+
+<!-- SIGNATURE LIST -->
+<div *ngIf="signatures.length > 0" class="mx-3 my-4">
+
+  <!-- ADD SIGNATURE -->
+  <div class="d-flex justify-content-end mb-3 px-5">
+    <button
+      *ngIf="mode !== RulePageMode.VIEW"
+      type="button"
+      class="btn btn-link text-orange fw-bold text-decoration-none"
+      (click)="showModal = true">
+      + SIGNATURE
+    </button>
+  </div>
+
+  <!-- SIGNATURE CARDS -->
+  <div
+  cdkDropList
+  [cdkDropListData]="signatureGroups"
+  (cdkDropListDropped)="dropSignature($event)">
+
+    <app-sig-card
+      *ngFor="let group of signatureGroups; let i = index"
+      cdkDrag
+      [items]="group"
+      [index]="i + 1"
+      [isViewMode]="mode === RulePageMode.VIEW"
+      (deleteSignature)="deleteSignature($event)"
+      (editSignature)="onEditSignature($event)">
+    </app-sig-card>
+</div>
+
+<!-- MODAL -->
+<div
+  *ngIf="showModal"
+  class="modal fade show d-block"
+  style="background: rgba(0,0,0,0.5);"
+  (click)="showModal = false">
+
+  <div
+    class="modal-dialog-centered mx-5"
+    (click)="$event.stopPropagation()">
+
+    <div class="modal-content">
+      <app-sig-form
+        [isModal]="true"
+        [parallelSignature]="parallelSignature"
+        (parallelSignatureChange)="parallelSignature = $event"
+        [existingSignatureNumbers]="signatureNumbers"
+        (addToList)="addSignature($event)"
+        (close)="showModal = false"
+        [editingItem]="editingItem"
+        (close)="resetEditState()">
+      </app-sig-form>
+    </div>
+
+  </div>
+</div>

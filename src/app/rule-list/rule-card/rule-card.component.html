@@ -1,0 +1,94 @@
+<div class="card mb-3 shadow-sm">
+
+  <div class="row g-0 align-items-stretch">
+
+    <!-- LEFT: RULE CONDITIONS -->
+    <div class="col-12 col-md-4 p-3 border-end">
+
+      <div class="fw-bold text-muted mb-2">
+        Rule {{ ruleData.rule.ruleNumber }}
+      </div>
+
+      <!-- APPLY TO ALL -->
+      <div *ngIf="isApplyToAll(ruleData.rule)" class="fw-semibold text-muted">
+        Apply to all
+      </div>
+
+      <!-- FILTERED CONDITIONS -->
+      <div *ngIf="!isApplyToAll(ruleData.rule)" class="small text-muted">
+        <div *ngFor="let item of getFilledData(ruleData.rule)">
+          {{ item.key | titlecase }}:
+          <strong>{{ item.value }}</strong>
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="mt-3 d-flex gap-3">
+        <a class="text-orange small cursor-pointer" (click)="onView()">View</a>
+
+        <div class="dropdown">
+          <a
+            class="text-orange small dropdown-toggle cursor-pointer"
+            data-bs-toggle="dropdown">
+            More
+          </a>
+
+          <ul class="dropdown-menu shadow-sm">
+            <li>
+              <button class="dropdown-item" (click)="onEdit()">Edit</button>
+            </li>
+            <li>
+              <button class="dropdown-item text-danger" (click)="onDelete()">
+                Delete
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: SIGNATURES -->
+    <div class="col-12 col-md-8 p-3">
+
+      <ng-container *ngFor="let group of ruleData.signatureGroups; let i = index">
+
+        <!-- SINGLE SIGNATURE -->
+        <div *ngIf="group.length === 1" class="border rounded p-2 mb-2">
+          <strong class="me-2">{{ i + 1 }}.</strong>
+
+          <span *ngFor="let item of getFilledData(group[0].data)" class="me-2">
+            {{ item.key }}:
+            <span class="fw-semibold">{{ item.value }}</span>
+          </span>
+        </div>
+
+        <!-- PARALLEL SIGNATURES -->
+        <div *ngIf="group.length > 1" class="border rounded mb-3 position-relative">
+
+          <div
+            class="position-absolute top-0 bottom-0 start-0 bg-orange"
+            style="width: 5px">
+          </div>
+
+          <div class="ps-3 py-2">
+            <div *ngFor="let sig of group; let last = last">
+              <strong class="me-2">{{ i + 1 }}.</strong>
+
+              <span *ngFor="let item of getFilledData(sig.data)" class="me-2">
+                {{ item.key }}:
+                <span class="fw-semibold">{{ item.value }}</span>
+              </span>
+
+              <hr *ngIf="!last" class="my-2">
+            </div>
+          </div>
+
+        </div>
+
+      </ng-container>
+
+    </div>
+
+  </div>
+</div>

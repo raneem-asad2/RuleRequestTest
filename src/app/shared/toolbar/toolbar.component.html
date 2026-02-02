@@ -1,0 +1,70 @@
+<dx-toolbar>
+
+  <dxi-toolbar-item location="before">
+    <div *dxTemplate>
+      <h6 class="mb-0">Request Type Approval Rules</h6>
+    </div>
+  </dxi-toolbar-item>
+  
+  @if (mode === 'list') {
+
+    <dxi-toolbar-item
+      location="after"
+      widget="dxButton"
+      [options]="gridButtonOptions">
+    </dxi-toolbar-item>
+
+    <dxi-toolbar-item
+      location="after"
+      widget="dxButton"
+      [options]="listButtonOptions">
+    </dxi-toolbar-item>
+
+    <dxi-toolbar-item location="after">
+      <div *dxTemplate>
+        <div class="toolbar-divider d-none d-md-block"></div>
+      </div>
+    </dxi-toolbar-item>
+
+    <dxi-toolbar-item
+      location="after"
+      widget="dxButton"
+      [options]="addButtonOptions">
+    </dxi-toolbar-item>
+
+    <dxi-toolbar-item
+      location="after"
+      widget="dxButton"
+      [options]="moreButtonOptions">
+    </dxi-toolbar-item>
+
+    <dxi-toolbar-item
+      location="after"
+      widget="dxTextBox"
+      [options]="searchOptions">
+    </dxi-toolbar-item>
+
+  }
+
+@if (mode === 'details') {
+
+    <dxi-toolbar-item
+      location="after"
+      widget="dxButton"
+      [options]="cancelButtonOptions">
+    </dxi-toolbar-item>
+
+    <dxi-toolbar-item
+      location="after"
+      widget="dxButton"
+      [options]="saveButtonOptions">
+    </dxi-toolbar-item>
+
+  }
+</dx-toolbar>
+
+<!-- <div class="alert-warning-custom alert d-flex align-items-center gap-2 small" role="alert">
+  <i class="bi bi-info-circle-fill text-orange"></i>
+  Rules operate sequentially, on first match; other rules will be ignored
+  <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+</div> -->

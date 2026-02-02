@@ -1,0 +1,70 @@
+<section>
+  <div class="container-fluid p-4">
+    
+<app-toolbar
+    mode="list"
+  (searchChange)="onSearchChange($event)">
+</app-toolbar>
+
+
+<div class="row mb-3">
+  <div class="col-12 col-md-4 mb-2 mb-md-0">
+    <label class="form-label">Request type *</label>
+    <select
+      class="form-select form-select-sm"
+      >
+      <option value=""></option>
+      <option value="vacation request">Vacation request</option>
+    </select>
+  </div>
+
+  <div class="col-12 col-md-8 d-flex justify-content-md-end align-items-center">
+    <a href="#" class="text-orange">
+      <i class="fas fa-users me-2 small"></i>
+      Inspect approval cycle
+    </a>
+  </div>
+</div>
+
+
+    <ng-container *ngIf="savedRules.length > 0; else addRuleTemplate">
+<!-- container , content , template -->
+      <div
+    cdkDropList
+    [cdkDropListData]="savedRules"
+    (cdkDropListDropped)="dropRule($event)"
+    class="d-flex flex-column gap-3"
+  >
+  
+
+  <div *ngFor="let rule of rules; let i = index">
+    <app-rule-card
+      [ruleData]="rule"
+      (viewRule)="onView(rule)"
+      (editRule)="onEdit(rule)"
+      (deleteRule)="onDelete(rule)">
+    </app-rule-card>
+  </div>
+
+      </div>
+
+    </ng-container>
+    <ng-template #addRuleTemplate>
+      <div class="card">
+        <div class="card-body d-flex flex-column align-items-center shadow-sm">
+          <h5 class="card-title text-muted">☰</h5>
+          <p class="card-text text-muted">
+            Go ahead and set the first rule
+          </p>
+          <button
+            class="btn text-orange btn-outline-orange"
+            [routerLink]="['/rule-details']">
+            <i class="fas fa-plus me-2"></i>
+            Add Rule
+          </button>
+        </div>
+      </div>
+    </ng-template>
+
+  </div>
+</section>

@@ -1,0 +1,121 @@
+<div class="container-fluid">
+  <div class="mx-3">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+      <h5 class="text-secondary fw-bold mb-0">
+        Request Type Approval Rule Details
+        <span class="fw-normal text-muted small">(Vacation Request)</span>
+      </h5>
+      <div>
+        <a class="btn text-warning me-2 px-4" (click)="onSave()" 0*ngIf="mode !== RulePageMode.VIEW">Save</a>
+        <a class="btn btn-outline-secondary px-4" routerLink="/" >Cancel</a>
+      </div>
+    </div>
+
+    <div class="card-body mx-5 py-5">
+      <form [formGroup]="approvalForm">
+
+       <div class="row mb-3">
+        <div class="col-md-3">
+          <label class="form-label text-muted small fw-semibold">
+            Rule Number
+          </label>
+
+          <div class="form-control form-control-sm bg-light">
+        {{
+          mode === RulePageMode.VIEW || mode === RulePageMode.EDIT
+                  ? approvalForm.get('ruleNumber')?.value
+                  : nextRuleNumber
+        }}
+          </div>
+
+            </div>
+          </div>
+
+
+        <div class="row g-4">
+
+          <!-- Left Column -->
+          <div class="col-md-6 px-4">
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-semibold">Admin Unit</label>
+              <select class="form-select rounded" formControlName="adminUnit">
+                <option value="">Select...</option>
+                <option *ngFor="let au of adminUnits" [value]="au">{{ au }}</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-semibold">Grade</label>
+              <select class="form-select rounded" formControlName="grade">
+                <option value="">Select...</option>
+                <option *ngFor="let g of grades" [value]="g">{{ g }}</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-semibold">Employee Type</label>
+              <select class="form-select rounded" formControlName="employeeType">
+                <option value="">Select...</option>
+                <option *ngFor="let et of employeeTypes" [value]="et">{{ et }}</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-semibold">Based On</label>
+              <select class="form-select rounded" formControlName="basedOn">
+                <option value="">Select...</option>
+                <option *ngFor="let b of basedOnOptions" [value]="b">{{ b }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-6 px-3">
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-semibold">Position</label>
+              <select class="form-select rounded" formControlName="position">
+                <option value="">Select...</option>
+                <option *ngFor="let p of positions" [value]="p">{{ p }}</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-semibold">Role</label>
+              <select class="form-select rounded" formControlName="role">
+                <option value="">Select...</option>
+                <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-muted small fw-semibold">Vacation Type</label>
+              <select class="form-select rounded" formControlName="vacationType">
+                <option value="">Select...</option>
+                <option *ngFor="let v of vacationTypes" [value]="v">{{ v }}</option>
+              </select>
+            </div>
+
+            <div class="d-flex align-items-center mt-3">
+              <div class="form-check">
+                <input
+                  class="form-check-input custom-checkbox"
+                  type="checkbox"
+                  id="prepayment"
+                  formControlName="withPrepayment">
+                <label class="form-check-label text-muted small ms-2" for="prepayment">
+                  With Prepayment
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<app-signature-section
+  [mode]="mode"
+  [signatures]="signatures"
+  (signaturesChange)="signatures = $event">
+</app-signature-section>

@@ -1,0 +1,68 @@
+<div cdkDrag class="card shadow-sm rounded mx-5 mb-3 position-relative overflow-hidden">
+  <div
+    *ngIf="items.length > 1"
+    class="position-absolute top-0 start-0 h-100 d-flex align-items-center justify-content-center bg-warning"
+    style="width: 26px;"
+  >
+    <span
+      class="text-white fw-semibold small"
+      style="writing-mode: vertical-rl; transform: rotate(180deg);"
+    >
+      Parallel signatures
+    </span>
+  </div>
+
+  <div class="card-body py-3" [class.ps-5]="items.length > 1">
+
+    <div class="row">
+
+      <div
+        class="col-auto d-flex align-items-center text-muted fw-semibold"
+        cdkDragHandle
+        style="cursor: grab;"
+      >
+        <i class="bi bi-grip-vertical me-2"></i>
+        <span>{{ index }}</span>
+      </div>
+
+
+      <div class="col">
+
+        <ng-container *ngFor="let item of items; let last = last">
+
+          <div class="py-3">
+
+            <div class="small text-muted">
+              <ng-container *ngFor="let entry of getFilledData(item.data); let eLast = last">
+                <strong>{{ entry[0] | titlecase }}:</strong>
+                {{ entry[1] }}<span *ngIf="!eLast">, </span>
+              </ng-container>
+            </div>
+
+            <div class="d-flex gap-3 mt-2 " *ngIf="!isViewMode">
+              <a class="text-warning small fw-semibold cursor-pointer" (click)="onEdit(item)">Edit</a>
+              <a
+                class="text-warning small fw-semibold cursor-pointer"
+                (click)="onDelete(item)"
+                *ngIf="!isViewMode"
+              >
+                Delete
+              </a>
+            </div>
+
+          </div>
+
+          <hr
+            *ngIf="items.length > 1 && !last"
+            class="my-0"
+            style="opacity: 0.15;"
+          />
+
+        </ng-container>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

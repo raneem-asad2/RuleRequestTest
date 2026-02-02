@@ -1,0 +1,151 @@
+<div [ngClass]="isModal ? 'bg-white rounded shadow-lg' : 'card shadow-sm p-4 mx-5 my-5'">
+  
+  <div *ngIf="isModal" class="p-4 border-bottom">
+    <h5 class="fw-bold text-secondary">Signature details</h5>
+    <div class="form-check form-switch mt-3">
+    <input
+      class="form-check-input"
+      type="checkbox"
+      [checked]="parallelSignature"
+      (change)="onParallelToggle($event)">
+      
+    <label class="form-check-label small text-muted ms-2" for="parallel">Parallel signatures</label>
+    </div>
+  </div>
+
+  <div class="p-4">
+    <form [formGroup]="signatureForm">
+  <div class="mb-3">
+  <label class="form-label small fw-bold">Signature number</label>
+
+  <select
+    *ngIf="parallelSignature"
+    class="form-select form-select-sm w-25"
+    formControlName="signatureNumber">
+    <option value="">Select…</option>
+    <option *ngFor="let num of existingSignatureNumbers" [value]="num">
+      {{ num }}
+    </option>
+  </select>
+
+  <input
+    *ngIf="!parallelSignature"
+    type="text"
+    class="form-control form-control-sm w-25"
+    formControlName="signatureNumber">
+</div>
+
+
+      <div class="mb-4">
+        <label class="form-label text-muted small fw-bold d-block">By</label>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" value="designation" id="des" formControlName="byType">
+          <label class="form-check-label small" for="des">Designation</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" value="role" id="rol" formControlName="byType">
+          <label class="form-check-label small" for="rol">Role</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" value="organization" id="org" formControlName="byType">
+          <label class="form-check-label small" for="org">Organization</label>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        
+        <!-- Case 1: Designation -->
+        <ng-container *ngIf="byType === SignatureByType.DESIGNATION">
+          <div class="col-md-6">
+            <label class="form-label text-muted small fw-bold">Property</label>
+            <select class="form-select form-select-sm" formControlName="property">
+              <option value="">Select...</option>
+              <option *ngFor="let p of properties" [value]="p">{{p}}</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-muted small fw-bold">Position</label>
+            <select class="form-select form-select-sm" formControlName="position">
+               <option value="">Select...</option>
+               <option *ngFor="let pos of positions" [value]="pos">{{pos}}</option>
+            </select>
+          </div>
+        </ng-container>
+
+        <!-- Case 2: Role -->
+        <ng-container *ngIf="byType === SignatureByType.ROLE">
+          <div class="col-md-6">
+            <label class="form-label text-muted small fw-bold">Property</label>
+            <select class="form-select form-select-sm" formControlName="property">
+              <option value="">Select...</option>
+              <option *ngFor="let p of properties" [value]="p">{{p}}</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-muted small fw-bold">Role</label>
+            <select class="form-select form-select-sm" formControlName="role">
+              <option value="">Select...</option>
+              <option *ngFor="let r of roles" [value]="r">{{r}}</option>
+            </select>
+          </div>
+        </ng-container>
+
+        <!-- Case 3: Organization (The 2x2 Grid) -->
+        <ng-container *ngIf="byType === SignatureByType.ORGANIZATION">
+          <div class="col-md-6">
+            <label class="form-label text-muted small fw-bold">Property</label>
+            <select class="form-select form-select-sm" formControlName="property">
+              <option value="">Select...</option>
+              <option *ngFor="let p of properties" [value]="p">{{p}}</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-muted small fw-bold">Admin unit</label>
+            <select class="form-select form-select-sm" formControlName="adminUnit">
+              <option value="">Select...</option>
+              <option *ngFor="let au of adminUnits" [value]="au">{{au}}</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-muted small fw-bold">Position</label>
+            <select class="form-select form-select-sm" formControlName="position">
+              <option value="">Select...</option>
+              <option *ngFor="let pos of positions" [value]="pos">{{pos}}</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-muted small fw-bold">Grade</label>
+            <select class="form-select form-select-sm" formControlName="grade">
+              <option value="">Select...</option>
+              <option *ngFor="let g of grades" [value]="g">{{g}}</option>
+            </select>
+          </div>
+        </ng-container>
+
+      </div>
+
+      <div class="d-flex justify-content-end gap-2 mt-5">
+        <ng-container *ngIf="!isModal">
+          <button type="button" class="btn btn-outline-secondary btn-sm px-4" (click)="onAddToList()">Add to list</button>
+        </ng-container>
+        
+        <ng-container *ngIf="isModal && !isEditMode && mode !== RulePageMode.VIEW">
+          <button type="button" class="btn btn-orange btn-sm px-4" (click)="onAddToList()">Add</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm px-3"  (click)="onAddAndNew()">Add and new</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm px-3" (click)="onCancel()">Cancel</button>
+        </ng-container>
+
+         <ng-container *ngIf="isEditMode && mode !== RulePageMode.VIEW">
+
+          <button
+            type="button"
+            class="btn btn-warning"
+            (click)="onAddToList()">
+            Save
+          </button>
+
+        </ng-container>
+      </div>
+    </form>
+  </div>
+</div>
